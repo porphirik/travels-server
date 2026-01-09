@@ -1,0 +1,106 @@
+{
+  // "extends": "ts-node/node16/tsconfig.json",
+  "ts-node": {
+    "esm": true,
+    /* Быстрее "esm". "SWC — это TypeScript-совместимый транспилятор, реализованный в Rust. Это делает его на порядок быстрее, чем vanilla transpileOnly." */
+    // "swc": true
+  },
+  /* Запуск проверки кода: npx tsc --noEmit (при отсутствии опции "noEmit": true (сейчас включена))*/
+  /* Visit https://aka.ms/tsconfig.json to read more about this file */
+  /* compilerOptions - все настройки, связанные с компилятором */
+  "compilerOptions": {
+    /* Basic Options */
+    // "incremental": true,                   /* Enable incremental compilation */
+    /* Версия стандарта ECMAScript, в которую будет скомпилирован код. Если не указана, то по умолчанию это ES3 */
+    // "target": "es5",                       /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', 'ES2018', 'ES2019', 'ES2020', or 'ESNEXT'. */
+    "target": "ES6",
+    /* Модульная система, которую будет использовать собранное приложение */
+    "module": "node16", /* Specify module code generation: 'none', 'commonjs', 'amd', 'system', 'umd', 'es2015', 'es2020', or 'ESNext'. */
+    /* Поддержка соответствующих спецификаций ES. default: зависит от target. */
+    // "lib": [],                             /* Specify library files to be included in the compilation. */
+    "allowJs": true /* Allow javascript files to be compiled. */,
+    // "checkJs": true,                       /* Report errors in .js files. */
+    // "jsx": "preserve",                     /* Specify JSX code generation: 'preserve', 'react-native', or 'react'. */
+    // "declaration": true,                   /* Generates corresponding '.d.ts' file. */
+    // "declarationMap": true,                /* Generates a sourcemap for each corresponding '.d.ts' file. */
+    // "sourceMap": true,                     /* Generates corresponding '.map' file. */
+    // "outFile": "./",                       /* Concatenate and emit output to single file. */
+    // "outDir": "./",                        /* Redirect output structure to the directory. */
+    // "rootDir": "./",                       /* Specify the root directory of input files. Use to control the output directory structure with --outDir. */
+    // "composite": true,                     /* Enable project compilation */
+    // "tsBuildInfoFile": "./",               /* Specify file to store incremental compilation information */
+    // "removeComments": true,                /* Do not emit comments to output. */
+    "noEmit": true /* Do not emit outputs. */,
+    // "importHelpers": true,                 /* Import emit helpers from 'tslib'. */
+    // "downlevelIteration": true,            /* Provide full support for iterables in 'for-of', spread, and destructuring when targeting 'ES5' or 'ES3'. */
+    // "isolatedModules": true,               /* Transpile each file as a separate module (similar to 'ts.transpileModule'). */
+    /* Strict Type-Checking Options */
+    /* strict включает ВСЕ настройки строгости (не требуется указывать по-отдельности) */
+    "strict": true, /* Enable all strict type-checking options. */
+    "useUnknownInCatchVariables": false,
+    /* Включает добавление строки "use strict" в каждый скомпилированный в js ts-файл */
+    "alwaysStrict": false /* Parse in strict mode and emit "use strict" for each source file. */,
+    /* Предотвращает компиляцию без явного указания типов */
+    "noImplicitAny": true /* Raise error on expressions and declarations with an implied 'any' type. */,
+    /* С данным флагом компилятор больше не позволяет передавать undefined или null туда, 
+    где ожидаются переменные других типов, если это не разрешено явно */
+    "strictNullChecks": true /* Enable strict null checks. */,
+    /* Включает более строгую проверку сигнатур функций */
+    "strictFunctionTypes": true /* Enable strict checking of function types. */,
+    /* Включает более строгую проверку сигнатур при использовании соответствующих методов: bind, call, apply */
+    "strictBindCallApply": true /* Enable strict 'bind', 'call', and 'apply' methods on functions. */,
+    /* Следит, чтобы объявленные свойства класса всегда были инициализированы.
+    Работает только когда флаг "strictNullChecks" тоже включен */
+    "strictPropertyInitialization": true /* Enable strict checking of property initialization in classes. */,
+    /* При использовании this проверяет, что контекст выполнения известен */
+    "noImplicitThis": true /* Raise error on 'this' expressions with an implied 'any' type. */,
+    /* Additional Checks */
+    "noUnusedLocals": false /* Report errors on unused locals. */,
+    "noUnusedParameters": true /* Report errors on unused parameters. */,
+    "allowUnreachableCode": true,
+    "allowUnusedLabels": true,
+    // "noImplicitReturns": true,             /* Report error when not all code paths in function return a value. */
+    // "noFallthroughCasesInSwitch": true,    /* Report errors for fallthrough cases in switch statement. */
+    /* Module Resolution Options */
+    /* Стратегия, которая будет использоваться для импорта модулей (classic в 99% не будет использоваться, так как это legacy) */
+    "moduleResolution": "node16" /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */,
+    "baseUrl": "./",                       /* Base directory to resolve non-absolute module names. */
+    // Пока не работает при сборке (даже с библиотечкой tsconfig-paths)
+   "paths": {                                 /* A series of entries which re-map imports to lookup locations relative to the 'baseUrl'. */
+      "@/*": ["./src/*"]
+    },
+    // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
+    // "typeRoots": [],                       /* List of folders to include type definitions from. */
+    /* !!! Пустая types отменяет проверку глобальных библиотек типов node_modules/@types (единственное решение, которое помогло на typeScript^4.0.2) */
+    "types": [] /* Type declaration files to be included in compilation. */,
+    /* Без esModuleIntero импорт типа import * as path from 'path' получит undefined */
+    "esModuleInterop": true /* Enables emit interoperability between CommonJS and ES Modules via creation of namespace objects for all imports. Implies 'allowSyntheticDefaultImports'. */,
+    /* Без allowSyntheticDefaultImports, если к/л библиотека не имела бы дефолного импорта,
+    то пришлось бы добавлять при вызове * as */
+    "allowSyntheticDefaultImports": true /* Allow default imports from modules with no default export. This does not affect code emit, just typechecking. */,
+    "allowImportingTsExtensions": true,
+    // "allowUmdGlobalAccess": true,          /* Allow accessing UMD globals from modules. */
+    // "preserveSymlinks": true,              /* Do not resolve the real path of symlinks. */
+    /* Source Map Options */
+    // "sourceRoot": "",                      /* Specify the location where debugger should locate TypeScript files instead of source locations. */
+    // "mapRoot": "",                         /* Specify the location where debugger should locate map files instead of generated locations. */
+    // "inlineSourceMap": true,               /* Emit a single file with source maps instead of having a separate file. */
+    // "inlineSources": true,                 /* Emit the source alongside the sourcemaps within a single file; requires '--inlineSourceMap' or '--sourceMap' to be set. */
+    /* Experimental Options */
+    // "experimentalDecorators": true,        /* Enables experimental support for ES7 decorators. */
+    // "emitDecoratorMetadata": true,         /* Enables experimental support for emitting type metadata for decorators. */
+    /* Advanced Options */
+    // "skipLibCheck": true,                     /* Skip type checking of declaration files. */
+    /* Включает режим чувствительности к регистру для импорта файлов */
+    "forceConsistentCasingInFileNames": true /* Disallow inconsistently-cased references to the same file. */,
+  },
+  /* Директории и типы файлов для скармливания tsc */
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  /* Исключения из директорий include (т.к. она задана, в другие места ts теперь не смотрит, за исключением прямых импортов) */
+  "exclude": [
+    "src/resources"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verbose": true,
+  "restartable": "rs",
+  "watch": [
+    "server.ts",
+    "src"
+  ],
+  "ignore": [
+    ".git/",
+    "node_modules/",
+    "node_modules_tar/",
+    "build/",
+    "build_dev/",
+    "temp"
+  ],
+  "exec": "ts-node server.ts",
+  "ext": "js,json,ts"
+}
